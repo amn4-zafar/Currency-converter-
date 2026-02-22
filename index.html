@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💱 Currency Converter & Trend Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+  <h1><i class="fas fa-exchange-alt"></i> Currency Converter & Trend Dashboard</h1>
+
+  <!-- Converter Card -->
+  <div class="card converter-card">
+    <h3><i class="fas fa-calculator"></i> Converter</h3>
+    <div class="converter">
+      <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01" value="100">
+      <select id="fromCurrency"></select>
+      <select id="toCurrency"></select>
+      <button onclick="convertCurrency()">
+        <i class="fas fa-sync-alt"></i> Convert
+      </button>
+    </div>
+    <h2 id="result">Enter amount and click Convert</h2>
+  </div>
+
+  <!-- Conversion History Chart -->
+  <div class="card chart-card">
+    <h3><i class="fas fa-chart-line"></i> Last 7 Conversions</h3>
+    <div class="chart-container">
+      <canvas id="conversionChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Trend Comparison Card -->
+  <div class="card trend-card">
+    <h3><i class="fas fa-chart-area"></i> 7-Day Historical Trend</h3>
+    <div class="trend-controls">
+      <select id="trendFrom"></select>
+      <select id="trendTo"></select>
+      <button onclick="fetchTrend()">
+        <i class="fas fa-chart-bar"></i> Show Trend
+      </button>
+    </div>
+    <div class="chart-container">
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Conversion History List -->
+  <div class="card history-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+      <h3><i class="fas fa-history"></i> Conversion History</h3>
+      <button onclick="clearHistory()" class="clear-btn" style="padding: 8px 12px; font-size: 14px;">
+        <i class="fas fa-trash"></i> Clear
+      </button>
+    </div>
+    <ul id="history"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
